@@ -1,0 +1,10 @@
+# Only the kit is tracked. Your own docs (~/docs/<project>/...) stay local and untracked.
+/*
+!/_kit/
+!/index.html
+!/CLAUDE.md
+!/README.md
+!/LICENSE
+!/.gitignore
+.DS_Store
+__pycache__/

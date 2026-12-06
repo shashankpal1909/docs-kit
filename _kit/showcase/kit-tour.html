@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs kit tour</title>
+  <meta name="doc:project" content="docs-kit">
+  <meta name="doc:group" content="showcase">
+  <meta name="doc:title" content="Docs kit tour">
+  <meta name="doc:summary" content="Every component and diagram primitive in the docs kit, drawn in the architect's drawing-set style. Copy from here.">
+  <meta name="doc:tags" content="components, diagrams, stepper, callout, tabs, theme, font, palette, reference">
+  <meta name="doc:order" content="1">
+  <script>try{var d=document.documentElement,s=localStorage,t=s.getItem('docs-theme'),f=s.getItem('docs-font'),a=s.getItem('docs-accent'),m=document.querySelector('meta[name="doc:accent"]'),r=/^(yellow|orange|red|blue|green|teal|violet|graphite)$/;if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(/^[a-hm]$/.test(f))d.setAttribute('data-font',f);if(!r.test(a))a=m&&m.getAttribute('content');if(r.test(a))d.setAttribute('data-accent',a);if(s.getItem('docs-sidebar')==='collapsed')d.setAttribute('data-sidebar','collapsed')}catch(e){}</script>
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="../kit.css">
+  <link rel="stylesheet" href="../diagrams.css">
+  <script src="../manifest.js"></script>
+  <script src="../kit.js" defer></script>
+</head>
+<body>
+<main class="kit-main">
+<article class="doc">
+
+  <header class="doc-header">
+    <h1>Docs kit tour: every component, drawn exactly</h1>
+    <dl class="doc-meta"></dl>
+  </header>
+
+  <div class="tldr">
+    <ul>
+      <li>Each doc is a sheet: sidebar, drawing, contents. Search (<kbd>⌘</kbd> <kbd>K</kbd>), a theme menu and a font menu live in the top bar.</li>
+      <li>Ink on white, concrete planes, and one accent (safety yellow by default) only where the reader should look.</li>
+      <li>Diagrams are inline SVG on the same tokens, so they follow the theme and the chosen fonts. Copy any block from this page.</li>
+    </ul>
+  </div>
+
+  <h2 id="chrome">The page is one sheet between two margins</h2>
+  <p>The top bar, project tree and contents list are injected by <code>kit.js</code>. Below, the same page drawn to scale: the accent bar marks the sheet you are on, and the two small buttons at top right open the menus described next. The accent dashes show a flow edge, the way data moves in a figure.</p>
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 960 448" role="img" aria-label="Page anatomy: top bar with search, theme and font buttons; sidebar on the left; the sheet in the middle with title block, summary, heading and a figure; contents list on the right. Dimensions run along the bottom.">
+        <rect class="d-node" x="8" y="8" width="944" height="376"/>
+        <path class="d-rule-fine" d="M8 56H952"/>
+        <path class="d-rule-fine" d="M240 56V384M712 56V384"/>
+
+        <!-- top bar -->
+        <text class="d-title" x="24" y="32" style="font-size:17px">Docs</text>
+        <rect class="d-node" x="632" y="16" width="216" height="32"/>
+        <text class="d-note start" x="644" y="32">Search docs</text>
+        <text class="d-sublabel end" x="836" y="32">⌘K</text>
+        <rect class="d-node" x="856" y="16" width="32" height="32"/>
+        <circle class="d-icon" cx="872" cy="32" r="5"/>
+        <rect class="d-node" x="896" y="16" width="32" height="32"/>
+        <text class="d-label" x="912" y="33">Aa</text>
+        <path class="d-edge" d="M872 48V70" marker-end="url(#d-dot)"/>
+        <path class="d-edge" d="M912 48V70" marker-end="url(#d-dot)"/>
+        <text class="d-sublabel" x="872" y="88">Theme</text>
+        <text class="d-sublabel" x="912" y="88">Font</text>
+
+        <!-- sidebar -->
+        <text class="d-label start" x="24" y="80">docs-kit</text>
+        <text class="d-note start" x="40" y="104">showcase</text>
+        <rect class="d-plane" x="9" y="116" width="230" height="24"/>
+        <rect class="d-marker" x="9" y="116" width="3" height="24"/>
+        <text class="d-label start" x="40" y="128">Docs kit tour</text>
+        <text class="d-note start" x="40" y="152">Another doc</text>
+        <text class="d-note start" x="40" y="176">concepts</text>
+        <text class="d-label start" x="24" y="216">other-project</text>
+        <text class="d-note start" x="40" y="240">architecture</text>
+
+        <!-- sheet -->
+        <text class="d-title" x="264" y="88">Doc title</text>
+        <path class="d-rule" d="M264 112H688"/>
+        <path class="d-rule-fine" d="M264 144H688M392 118V138M520 118V138"/>
+        <text class="d-note start" x="264" y="128">Project</text>
+        <text class="d-sublabel start" x="316" y="128">docs-kit</text>
+        <text class="d-note start" x="408" y="128">Group</text>
+        <text class="d-sublabel start" x="452" y="128">showcase</text>
+        <text class="d-note start" x="536" y="128">Updated</text>
+        <text class="d-sublabel start" x="596" y="128">2026-12-05</text>
+
+        <rect class="d-node" x="264" y="160" width="424" height="48"/>
+        <text class="d-note start" x="276" y="176">TL;DR</text>
+        <text class="d-label start" x="276" y="196">The answer, before anything else</text>
+
+        <path class="d-rule-fine" d="M264 228H688"/>
+        <text class="d-label start" x="264" y="248">Each heading states the point of its section</text>
+
+        <rect class="d-node" x="264" y="264" width="424" height="80"/>
+        <rect class="d-node muted" x="264" y="344" width="424" height="24"/>
+        <text class="d-note start" x="276" y="356">Figure 1. The caption sits in a ruled strip under the drawing</text>
+        <rect class="d-node" x="288" y="288" width="88" height="32"/>
+        <text class="d-label" x="332" y="304">Client</text>
+        <rect class="d-node accent" x="456" y="288" width="88" height="32"/>
+        <text class="d-label" x="500" y="304">Service</text>
+        <rect class="d-node" x="592" y="288" width="72" height="32"/>
+        <text class="d-label" x="628" y="304">Store</text>
+        <path class="d-edge flow" d="M376 304H456" marker-end="url(#d-arrow)"/>
+        <path class="d-edge flow" d="M544 304H592" marker-end="url(#d-arrow)"/>
+
+        <!-- contents -->
+        <text class="d-label start" x="736" y="128">On this page</text>
+        <path class="d-rule-fine" d="M736 144V248"/>
+        <rect class="d-ink" x="735" y="152" width="2" height="24"/>
+        <text class="d-label start" x="752" y="164">Page anatomy</text>
+        <text class="d-note start" x="752" y="188">Two menus</text>
+        <text class="d-note start" x="752" y="212">Palette</text>
+        <text class="d-note start" x="752" y="236">Callouts</text>
+
+        <!-- dimensions -->
+        <path class="d-rule-fine" d="M8 392V432M240 392V432M712 392V432M952 392V432"/>
+        <path class="d-edge" d="M12 412H236" marker-start="url(#d-arrow)" marker-end="url(#d-arrow)"/>
+        <path class="d-edge" d="M244 412H708" marker-start="url(#d-arrow)" marker-end="url(#d-arrow)"/>
+        <path class="d-edge" d="M716 412H948" marker-start="url(#d-arrow)" marker-end="url(#d-arrow)"/>
+        <rect class="d-knock" x="80" y="404" width="88" height="16"/><text class="d-edge-label" x="124" y="412">sidebar 280</text>
+        <rect class="d-knock" x="406" y="404" width="140" height="16"/><text class="d-edge-label" x="476" y="412">sheet, text at 68ch</text>
+        <rect class="d-knock" x="788" y="404" width="88" height="16"/><text class="d-edge-label" x="832" y="412">contents 240</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Page anatomy at a glance. On a phone only the sheet remains; the sidebar becomes a drawer.</figcaption>
+  </figure>
+
+  <dl class="spec">
+    <dt>Search</dt><dd><kbd>⌘</kbd> <kbd>K</kbd>, <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd>, across every doc</dd>
+    <dt>Sidebar</dt><dd>Built from the manifest; groups collapse and remember their state</dd>
+    <dt>Contents</dt><dd>Generated from <code>h2</code> and <code>h3</code>, with scroll-spy</dd>
+    <dt>Title block</dt><dd>Project, group and updated date are filled from the manifest into <code>.doc-meta</code></dd>
+  </dl>
+
+  <h2 id="menus">Theme, font and accent are three menus, remembered per browser</h2>
+  <p>All three open from icon buttons at the right of the top bar. They share one component: arrow keys, <kbd>Home</kbd> and <kbd>End</kbd> move, <kbd>Enter</kbd> selects, <kbd>Esc</kbd> closes and returns focus to the button, and a click outside closes it. Only one is open at a time, and neither moves anything in the bar.</p>
+  <dl class="spec">
+    <dt>Theme</dt><dd>Light, Dark or System. System follows the OS and clears the stored value.</dd>
+    <dt>Font</dt><dd>Nine pairings. Each option is set in its own display font, with its three families listed underneath. Stored as <code>docs-font</code>.</dd>
+    <dt>Accent</dt><dd>Eight inks plus "Doc default" (shows the doc's own accent). Stored as <code>docs-accent</code>; see <a href="#accents">Accent colours</a>.</dd>
+    <dt>Sidebar</dt><dd>The button at the far left of the top bar (or <kbd>[</kbd>) hides and shows the sidebar on screens wider than 768px; the sheet re-centres in the space left. On a phone the same button opens the drawer. Stored as <code>docs-sidebar</code>; the Contents list on the right is not affected.</dd>
+    <dt>Before paint</dt><dd>The tiny inline script in <code>&lt;head&gt;</code> applies theme, font, accent and sidebar state, so there is no flash.</dd>
+  </dl>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead><tr><th>Pairing</th><th>Display</th><th>Body</th><th>Mono</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Monograph (default)</th><td>Hanken Grotesk 500</td><td>Hanken Grotesk</td><td>JetBrains Mono</td></tr>
+        <tr><th scope="row">Editorial</th><td>Fraunces 600</td><td>Inter</td><td>JetBrains Mono</td></tr>
+        <tr><th scope="row">Modern product</th><td>Instrument Serif 400</td><td>Geist</td><td>Geist Mono</td></tr>
+        <tr><th scope="row">Engineering</th><td>IBM Plex Serif 600</td><td>IBM Plex Sans</td><td>IBM Plex Mono</td></tr>
+        <tr><th scope="row">Calm reading</th><td>Newsreader 600</td><td>Manrope</td><td>Fira Code</td></tr>
+        <tr><th scope="row">All-sans</th><td>Geist 700</td><td>Geist</td><td>Geist Mono</td></tr>
+        <tr><th scope="row">Geometric</th><td>Space Grotesk 700</td><td>DM Sans</td><td>DM Mono</td></tr>
+        <tr><th scope="row">Classic contrast</th><td>DM Serif Display 400</td><td>DM Sans</td><td>JetBrains Mono</td></tr>
+        <tr><th scope="row">Newsroom</th><td>Schibsted Grotesk 700</td><td>Inter</td><td>IBM Plex Mono</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="palette">One accent marks one thing; everything else is ink and concrete</h2>
+  <p>White paper, black ink and two concrete planes carry the page. The accent (safety yellow by default) is a marker, never a text colour: the active sidebar row, the current stepper step, the accent node, the flow edge, the selection, the focus ring and the link underline. <a href="#callouts">Links</a> are ink with an accent underline that thickens on hover.</p>
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 960 200" role="img" aria-label="Palette: paper, concrete light, concrete, fine rule, ink, secondary ink and safety yellow">
+        <rect class="d-node" x="24" y="24" width="112" height="96" style="fill:#ffffff"/>
+        <rect class="d-node" x="152" y="24" width="112" height="96" style="fill:#efefec"/>
+        <rect class="d-node" x="280" y="24" width="112" height="96" style="fill:#d8d8d4"/>
+        <rect class="d-node" x="408" y="24" width="112" height="96" style="fill:#e2e2de"/>
+        <rect class="d-node" x="536" y="24" width="112" height="96" style="fill:#555550"/>
+        <rect class="d-node" x="664" y="24" width="112" height="96" style="fill:#111111"/>
+        <rect class="d-node accent" x="792" y="24" width="144" height="96"/>
+        <g>
+        <text class="d-label" x="80" y="144">Paper</text><text class="d-sublabel" x="80" y="164">#ffffff</text>
+        <text class="d-label" x="208" y="144">Plane</text><text class="d-sublabel" x="208" y="164">#efefec</text>
+        <text class="d-label" x="336" y="144">Concrete</text><text class="d-sublabel" x="336" y="164">#d8d8d4</text>
+        <text class="d-label" x="464" y="144">Fine rule</text><text class="d-sublabel" x="464" y="164">#e2e2de</text>
+        <text class="d-label" x="592" y="144">Secondary</text><text class="d-sublabel" x="592" y="164">#555550</text>
+        <text class="d-label" x="720" y="144">Ink</text><text class="d-sublabel" x="720" y="164">#111111</text>
+        <text class="d-label" x="864" y="144">Safety yellow</text><text class="d-sublabel" x="864" y="164">#ffe600</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>Figure 2.</b> The whole palette in light mode. Night uses paper #1a1a19 and ink #ededea; yellow stays the same. The yellow shown here is the default accent.</figcaption>
+  </figure>
+
+  <h2 id="accents">Accent colours: eight inks, one per doc or project</h2>
+  <p>The accent replaces the role yellow always played: a flat marker for the one thing that matters. Each ink defines four tokens, tuned separately for light and night: <code>--mark</code> (fill), <code>--on-mark</code> (text on that fill), <code>--mark-line</code> (underline or stroke on the page ground) and <code>--mark-soft</code> (a faint plane). Pick one from the Accent menu in the top bar.</p>
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 960 336" role="img" aria-label="Eight accent inks, each shown as a marker bar, a line and a soft plane">
+        <g data-accent="yellow">
+          <rect class="d-marker" x="44" y="24" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="144" y="48">Yellow</text>
+          <path class="d-mark-line" d="M44 88H244"/>
+          <rect class="d-mark-soft" x="44.5" y="104.5" width="199" height="40"/>
+          <text class="d-sublabel" x="144" y="125">yellow</text>
+        </g>
+        <g data-accent="orange">
+          <rect class="d-marker" x="268" y="24" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="368" y="48">Orange</text>
+          <path class="d-mark-line" d="M268 88H468"/>
+          <rect class="d-mark-soft" x="268.5" y="104.5" width="199" height="40"/>
+          <text class="d-sublabel" x="368" y="125">orange</text>
+        </g>
+        <g data-accent="red">
+          <rect class="d-marker" x="492" y="24" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="592" y="48">Red</text>
+          <path class="d-mark-line" d="M492 88H692"/>
+          <rect class="d-mark-soft" x="492.5" y="104.5" width="199" height="40"/>
+          <text class="d-sublabel" x="592" y="125">red</text>
+        </g>
+        <g data-accent="blue">
+          <rect class="d-marker" x="716" y="24" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="816" y="48">Blue</text>
+          <path class="d-mark-line" d="M716 88H916"/>
+          <rect class="d-mark-soft" x="716.5" y="104.5" width="199" height="40"/>
+          <text class="d-sublabel" x="816" y="125">blue</text>
+        </g>
+        <g data-accent="green">
+          <rect class="d-marker" x="44" y="192" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="144" y="216">Green</text>
+          <path class="d-mark-line" d="M44 256H244"/>
+          <rect class="d-mark-soft" x="44.5" y="272.5" width="199" height="40"/>
+          <text class="d-sublabel" x="144" y="293">green</text>
+        </g>
+        <g data-accent="teal">
+          <rect class="d-marker" x="268" y="192" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="368" y="216">Teal</text>
+          <path class="d-mark-line" d="M268 256H468"/>
+          <rect class="d-mark-soft" x="268.5" y="272.5" width="199" height="40"/>
+          <text class="d-sublabel" x="368" y="293">teal</text>
+        </g>
+        <g data-accent="violet">
+          <rect class="d-marker" x="492" y="192" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="592" y="216">Violet</text>
+          <path class="d-mark-line" d="M492 256H692"/>
+          <rect class="d-mark-soft" x="492.5" y="272.5" width="199" height="40"/>
+          <text class="d-sublabel" x="592" y="293">violet</text>
+        </g>
+        <g data-accent="graphite">
+          <rect class="d-marker" x="716" y="192" width="200" height="48"/>
+          <text class="d-label d-on-mark" x="816" y="216">Graphite</text>
+          <path class="d-mark-line" d="M716 256H916"/>
+          <rect class="d-mark-soft" x="716.5" y="272.5" width="199" height="40"/>
+          <text class="d-sublabel" x="816" y="293">graphite</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>Figure 2a.</b> The eight inks: marker, line and soft plane for each. Switch theme to see the night values.</figcaption>
+  </figure>
+  <dl class="spec">
+    <dt>1. Reader</dt><dd>Accent menu choice, stored as <code>docs-accent</code>. "Doc default" removes it.</dd>
+    <dt>2. Doc</dt><dd><code>&lt;meta name="doc:accent" content="blue"&gt;</code>, placed above the inline head script. This page sets none, so it inherits.</dd>
+    <dt>3. Project</dt><dd><code>project.json</code> with <code>{"accent":"blue"}</code> (and optional <code>"title"</code>) in the project's folder: <code>~/docs/&lt;project&gt;/</code>, or <code>_kit/showcase/</code> for this tour.</dd>
+    <dt>4. Fallback</dt><dd>Yellow.</dd>
+  </dl>
+  <p>The sidebar swatch, the site plan's marker squares, the search-result swatch and the swatch beside Project in the title block always show the project's own accent, whatever override is active.</p>
+
+  <h2 id="callouts">Four callouts, each with one job</h2>
+  <p>Plain surfaces with a fine rule and a small label. Use them sparingly: a page full of callouts has no emphasis left.</p>
+  <div class="callout note">
+    <span class="callout-title">Note</span>
+    <p>Background the reader may want but does not need. A concrete plane.</p>
+  </div>
+  <div class="callout tip">
+    <span class="callout-title">Tip</span>
+    <p>A shortcut or a better way. Press <kbd>/</kbd> anywhere to search.</p>
+  </div>
+  <div class="callout warn">
+    <span class="callout-title">Warning</span>
+    <p>Works, but has a sharp edge, such as an ordering requirement. A fixed amber plane with dark text, whatever the accent.</p>
+  </div>
+  <div class="callout danger">
+    <span class="callout-title">Danger</span>
+    <p>Data loss or an irreversible action. Say exactly what, and how to avoid it. A red rule.</p>
+  </div>
+
+  <h2 id="cards">Cards are ruled panels that can link</h2>
+  <p>A responsive grid. Make a card a link with <code>&lt;a class="card"&gt;</code>; hover turns the rule to ink.</p>
+  <div class="cards">
+    <a class="card" href="#diagrams">
+      <span class="card-eyebrow">Primitive</span>
+      <div class="card-title">Nodes and edges</div>
+      <p class="card-body">Boxes, arrows and dashed groups, drawn from theme tokens.</p>
+      <span class="card-meta"><span class="badge accent">svg</span><span class="badge">static</span></span>
+    </a>
+    <a class="card" href="#flow">
+      <span class="card-eyebrow">Animation</span>
+      <div class="card-title">Flow dashes</div>
+      <p class="card-body">Accent dashes over a faint ink line show direction at a glance.</p>
+      <span class="card-meta"><span class="badge success">css only</span></span>
+    </a>
+    <a class="card" href="#stepper">
+      <span class="card-eyebrow">Animation</span>
+      <div class="card-title">Stepper</div>
+      <p class="card-body">Play, pause, scrub and step through an ordered sequence.</p>
+      <span class="card-meta"><span class="badge warn">needs js</span></span>
+    </a>
+    <div class="card">
+      <span class="card-eyebrow">Static card</span>
+      <div class="card-title">Not a link</div>
+      <p class="card-body">Use a div when the card is only a container.</p>
+    </div>
+  </div>
+
+  <h2 id="compare">Wide tables scroll inside their own box</h2>
+  <p>The page never overflows on a phone; the table moves, the page does not. Highlight the best cell with <code>.is-best</code>.</p>
+  <div class="table-wrap">
+    <table class="compare">
+      <thead>
+        <tr><th>Approach</th><th>Setup</th><th>Offline</th><th>Theme-aware</th><th>Weight</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Inline SVG + kit classes</th><td class="is-best">None</td><td class="is-best">Yes</td><td class="is-best">Yes</td><td class="is-best">Tiny</td></tr>
+        <tr><th scope="row">Mermaid</th><td>Bundle a library</td><td>Yes, if bundled</td><td>Partly</td><td>About 3 MB</td></tr>
+        <tr><th scope="row">PNG export</th><td>Render step</td><td>Yes</td><td>No</td><td>Per image</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="spec">Key-value lists replace two-column tables</h2>
+  <dl class="spec">
+    <dt>Reading width</dt><dd><code>68ch</code> for prose; figures and tables use the full column</dd>
+    <dt>Text sizes</dt><dd>13, 14, 17 and 24 px; the page title is fluid from 32 to 48 px</dd>
+    <dt>Spacing</dt><dd>8px grid</dd>
+    <dt>Breakpoints</dt><dd>768px (drawer), 1200px (right-hand contents)</dd>
+  </dl>
+
+  <h2 id="tabs">Tabs hold alternatives, not sequence</h2>
+  <p>Give each panel a <code>data-tab</code> label. Arrow keys move between tabs.</p>
+  <div class="tabs">
+    <div class="tab-panel" data-tab="Shell">
+      <pre data-lang="bash"><code>uv run ~/docs/_kit/build_index.py</code></pre>
+    </div>
+    <div class="tab-panel" data-tab="Meta tags">
+      <pre data-lang="html"><code>&lt;meta name="doc:project" content="my-project"&gt;
+&lt;meta name="doc:group" content="concepts"&gt;
+&lt;meta name="doc:title" content="My doc"&gt;</code></pre>
+    </div>
+    <div class="tab-panel" data-tab="Notes">
+      <p>Tabs can hold any content, including text like this paragraph.</p>
+    </div>
+  </div>
+
+  <h2 id="code">Code sits on a concrete plane with a copy button</h2>
+  <p>Hover a block to reveal the copy button. Inline <code>code</code> wraps; <kbd>Esc</kbd> closes menus and search. Status labels are badges:
+    <span class="badge">default</span>
+    <span class="badge accent">accent</span>
+    <span class="badge success">success</span>
+    <span class="badge warn">warn</span>
+    <span class="badge danger">danger</span>
+    <span class="badge mono">mono</span>.</p>
+  <pre data-lang="python"><code>def backoff(attempt: int, base: float = 0.2, cap: float = 30.0) -> float:
+    """Exponential backoff with full jitter."""
+    import random
+    return random.uniform(0, min(cap, base * 2 ** attempt))  # a very long line that has to scroll inside the block rather than widen the page</code></pre>
+
+  <h2 id="figures">Figures are framed like drawings</h2>
+  <p>Wrap a diagram in <code>figure &gt; .figure-body</code> and caption it with <code>figcaption</code>: the frame, drawing and caption strip share one ink rule. On narrow screens the SVG keeps a minimum width and scrolls inside its box, so labels stay readable.</p>
+
+  <h2 id="diagrams">Diagram primitives cover nodes, groups, edges and rules</h2>
+  <p>Top row: the node variants. Below: a dashed group, an edge crossing its boundary, an edge label and a highlight ring. Put a node's text directly after its <code>rect</code> so accent nodes get dark text in both themes.</p>
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 960 320" role="img" aria-label="Node variants, a dashed group, edges and a highlight">
+        <g>
+          <rect class="d-node" x="16" y="24" width="128" height="56"/>
+          <text class="d-label" x="80" y="45">default</text><text class="d-sublabel" x="80" y="63">.d-node</text>
+          <rect class="d-node accent" x="176" y="24" width="128" height="56"/>
+          <text class="d-label" x="240" y="45">accent</text><text class="d-sublabel" x="240" y="63">.accent</text>
+          <rect class="d-node muted" x="336" y="24" width="128" height="56"/>
+          <text class="d-label" x="400" y="45">muted</text><text class="d-sublabel" x="400" y="63">.muted</text>
+          <rect class="d-node success" x="496" y="24" width="128" height="56"/>
+          <text class="d-label" x="560" y="45">success</text><text class="d-sublabel" x="560" y="63">.success</text>
+          <rect class="d-node warn" x="656" y="24" width="128" height="56"/>
+          <text class="d-label" x="720" y="45">warn</text><text class="d-sublabel" x="720" y="63">.warn</text>
+          <rect class="d-node danger" x="816" y="24" width="128" height="56"/>
+          <text class="d-label" x="880" y="45">danger</text><text class="d-sublabel" x="880" y="63">.danger</text>
+        </g>
+
+        <rect class="d-group" x="16" y="128" width="568" height="176"/>
+        <text class="d-group-label" x="32" y="148">Backend network</text>
+
+        <rect class="d-node accent" x="48" y="192" width="136" height="64"/>
+        <text class="d-label" x="116" y="216">Service</text><text class="d-sublabel" x="116" y="236">api:8080</text>
+
+        <rect class="d-node" x="416" y="192" width="136" height="64"/>
+        <text class="d-label" x="484" y="216">Cache</text><text class="d-sublabel" x="484" y="236">redis</text>
+        <rect class="d-highlight" x="408" y="184" width="152" height="80"/>
+
+        <path class="d-edge flow" d="M184 224H416" marker-end="url(#d-arrow)"/>
+        <text class="d-edge-label" x="300" y="208">GET /item/42</text>
+
+        <rect class="d-node muted" x="728" y="192" width="136" height="64"/>
+        <text class="d-label" x="796" y="216">Client</text><text class="d-sublabel" x="796" y="236">outside</text>
+        <path class="d-edge accent" d="M796 192V168H484V184" marker-end="url(#d-arrow-accent)"/>
+        <text class="d-edge-label" x="640" y="154">.d-edge.accent</text>
+        <path class="d-edge dashed" d="M864 224H920" marker-end="url(#d-dot)"/>
+        <text class="d-edge-label" x="892" y="208">.dashed</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 3.</b> Nodes, group, edges (solid, flowing, accent, dashed) and <code>.d-highlight</code>. Text classes: <code>.d-label</code>, <code>.d-sublabel</code> (mono), <code>.d-edge-label</code>, <code>.d-group-label</code>.</figcaption>
+  </figure>
+  <p>Drawing utilities for annotated sheets, as used in Figure 1: <code>.d-knock</code> (paper-coloured patch behind a label on a line), <code>.d-rule</code>, <code>.d-rule-fine</code>, <code>.d-plane</code>, <code>.d-ink</code>, <code>.d-marker</code>, <code>.d-icon</code>, <code>.d-note</code> and <code>.d-title</code>.</p>
+
+  <h2 id="flow">Flow dashes show direction without any script</h2>
+  <p>Add <code>.flow</code> to an edge for marching accent dashes over a faint ink line; each dash is outlined so it reads on white. Modifiers: <code>.slow</code>, <code>.fast</code>, <code>.reverse</code>. The acknowledgement edge below is dashed and static.</p>
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 960 232" role="img" aria-label="Producer sends messages to a broker which delivers to a consumer; the consumer acknowledges back">
+        <rect class="d-group accent" x="360" y="24" width="240" height="144"/>
+        <text class="d-group-label" x="376" y="44">Cluster</text>
+
+        <rect class="d-node" x="40" y="72" width="152" height="64"/>
+        <text class="d-label" x="116" y="96">Producer</text><text class="d-sublabel" x="116" y="116">orders-service</text>
+
+        <rect class="d-node accent" x="404" y="72" width="152" height="64"/>
+        <text class="d-label" x="480" y="96">Broker</text><text class="d-sublabel" x="480" y="116">topic: orders</text>
+
+        <rect class="d-node success" x="768" y="72" width="152" height="64"/>
+        <text class="d-label" x="844" y="96">Consumer</text><text class="d-sublabel" x="844" y="116">billing-worker</text>
+
+        <path class="d-edge flow" d="M192 104H404" marker-end="url(#d-arrow)"/>
+        <text class="d-edge-label" x="298" y="86">publish</text>
+        <path class="d-edge flow" d="M556 104H768" marker-end="url(#d-arrow)"/>
+        <text class="d-edge-label" x="662" y="86">deliver</text>
+        <path class="d-edge dashed" d="M844 136C844 208 116 208 116 144" marker-end="url(#d-arrow)"/>
+        <text class="d-edge-label" x="480" y="200">ack</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 4.</b> Flow conveys direction at a glance. It stops under <code>prefers-reduced-motion</code>.</figcaption>
+  </figure>
+
+  <h2 id="stepper">A stepper walks a sequence one hop at a time</h2>
+  <p>For sequences, tag elements <code>data-step="1..n"</code> inside a <code>figure.stepper</code>. Later steps stay dim until reached; the current step takes the accent. Press play, drag the scrubber, or focus the figure and use <kbd>←</kbd> <kbd>→</kbd>.</p>
+  <figure class="stepper">
+    <div class="figure-body">
+      <svg viewBox="0 0 960 232" role="img" aria-label="A request travelling from client to API to queue to worker to database">
+        <g data-step="1" data-caption="The client sends POST /orders to the API over HTTPS.">
+          <rect class="d-node muted" x="24" y="72" width="136" height="72"/>
+          <text class="d-label" x="92" y="98">Client</text><text class="d-sublabel" x="92" y="120">browser</text>
+        </g>
+        <path data-step="1" class="d-edge" d="M160 108H216" marker-end="url(#d-arrow)"/>
+
+        <g data-step="2" data-caption="The API validates the payload, writes nothing yet, and replies 202 Accepted at once so the user is not kept waiting.">
+          <rect class="d-node" x="216" y="72" width="136" height="72"/>
+          <text class="d-label" x="284" y="98">API</text><text class="d-sublabel" x="284" y="120">validate</text>
+          <path class="d-edge dashed static" d="M284 144C284 208 92 208 92 152" marker-end="url(#d-arrow)"/>
+          <text class="d-edge-label" x="188" y="200">202 Accepted</text>
+        </g>
+
+        <path data-step="3" class="d-edge" d="M352 108H408" marker-end="url(#d-arrow)"/>
+        <g data-step="3" data-caption="The API enqueues an order job. The queue buffers it durably and absorbs traffic spikes.">
+          <rect class="d-node" x="408" y="72" width="136" height="72"/>
+          <text class="d-label" x="476" y="98">Queue</text><text class="d-sublabel" x="476" y="120">orders.jobs</text>
+        </g>
+
+        <path data-step="4" class="d-edge" d="M544 108H600" marker-end="url(#d-arrow)"/>
+        <g data-step="4" data-caption="A free worker pulls the job. If it crashes before acknowledging, the queue redelivers it.">
+          <rect class="d-node" x="600" y="72" width="136" height="72"/>
+          <text class="d-label" x="668" y="98">Worker</text><text class="d-sublabel" x="668" y="120">process job</text>
+        </g>
+
+        <path data-step="5" class="d-edge" d="M736 108H792" marker-end="url(#d-arrow)"/>
+        <g data-step="5" data-caption="The worker writes the order in one transaction and acknowledges the job. Done.">
+          <rect class="d-node success" x="792" y="72" width="136" height="72"/>
+          <text class="d-label" x="860" y="98">Database</text><text class="d-sublabel" x="860" y="120">orders table</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>Figure 5.</b> An asynchronous order pipeline, one hop at a time.</figcaption>
+  </figure>
+  <div class="callout tip">
+    <span class="callout-title">Authoring tip</span>
+    <p>Put <code>data-caption</code> on exactly one element per step. Add <code>data-interval="3000"</code> to the figure to change autoplay speed (ms). Autoplay is off by default and hidden when the OS asks for reduced motion.</p>
+  </div>
+
+  <h2 id="motion">Motion stops when the OS asks it to</h2>
+  <p>Choose Light, Dark or System from the theme menu: every colour above, diagrams included, comes from CSS variables. With <code>prefers-reduced-motion: reduce</code> all CSS animation and transitions stop, the stepper is manual only, and the highlight stays a static ring.</p>
+
+</article>
+</main>
+</body>
+</html>

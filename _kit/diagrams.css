@@ -1,0 +1,111 @@
+/* ==========================================================================
+   diagrams.css: SVG primitives for inline diagrams, drawn like sheet drawings.
+   Ink strokes, crisp 1px node borders, 4px radius, the accent only as marker (accent node,
+   flow edge, current step). Everything is coloured through the tokens in kit.css.
+   Arrow markers (#d-arrow, #d-arrow-accent, #d-dot) are injected by kit.js.
+   Convention: put a node's <text> labels immediately after its <rect> (the on-accent
+   text rule uses the adjacent-sibling selector). Reduced motion disables every animation.
+   ========================================================================== */
+
+:root {
+  --d-node-fill: var(--bg);
+  --d-node-stroke: var(--text);
+  --d-edge: var(--text);
+  --d-text: var(--text);
+  --d-text-2: var(--text-2);
+}
+
+svg text { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+
+/* Nodes (rect / circle / ellipse / path) */
+.d-node { fill: var(--d-node-fill); stroke: var(--d-node-stroke); stroke-width: 1; rx: 4px; transition: fill .2s; }
+.d-node.accent  { fill: var(--mark); stroke: var(--on-mark); }
+.d-node.muted   { fill: var(--surface-2); }
+.d-node.success { fill: var(--success-soft); stroke: var(--success); }
+.d-node.warn    { fill: var(--warn-soft); stroke: var(--warn-line); }
+.d-node.danger  { fill: var(--bg); stroke: var(--danger); stroke-width: 1.5; }
+
+/* Text */
+.d-label, .d-sublabel, .d-edge-label, .d-group-label { text-anchor: middle; dominant-baseline: central; }
+.d-label { fill: var(--d-text); font-family: var(--font-body); font-size: 14px; font-weight: 600; stroke: none; }
+.d-sublabel { fill: var(--d-text-2); font-family: var(--font-mono); font-size: 12px; font-weight: 400; stroke: none; }
+.d-edge-label { fill: var(--d-text-2); font-family: var(--font-mono); font-size: 12px; }
+.d-label.start, .d-sublabel.start, .d-edge-label.start, .d-group-label.start { text-anchor: start; }
+.d-label.end, .d-sublabel.end, .d-edge-label.end { text-anchor: end; }
+.d-node.accent + .d-label, .d-node.accent + .d-label + .d-sublabel,
+.stepper .is-current .d-node + .d-label, .stepper .is-current .d-node + .d-label + .d-sublabel,
+.stepper .d-node.is-current + .d-label, .stepper .d-node.is-current + .d-label + .d-sublabel { fill: var(--on-mark); }
+.d-node.accent + .d-label + .d-sublabel,
+.stepper .is-current .d-node + .d-label + .d-sublabel,
+.stepper .d-node.is-current + .d-label + .d-sublabel { fill: var(--on-mark-2); }
+
+/* Edges */
+.d-edge { fill: none; stroke: var(--d-edge); stroke-width: 1.25; stroke-linecap: butt; stroke-linejoin: round; transition: opacity .2s; }
+.d-edge.accent { stroke-width: 2.25; }
+.d-edge.success { stroke: var(--success); }
+.d-edge.warn { stroke: var(--text-2); stroke-dasharray: 2 3; }
+.d-edge.dashed { stroke-dasharray: 5 4; }
+
+/* Flow: faint ink line + 3px accent dashes, each dash outlined in ink. kit.js inserts the two
+   underlay paths (.d-flow-under, .d-flow-outline) before the edge; the edge itself is the accent layer. */
+.d-edge.flow { stroke: var(--mark); stroke-width: 3; stroke-dasharray: 8 6; animation: d-march 1s linear infinite; }
+.d-edge.flow.slow { animation-duration: 2s; }
+.d-edge.flow.fast { animation-duration: .5s; }
+.d-edge.flow.reverse { animation-direction: reverse; }
+.d-edge.flow.d-flow-under, .stepper .d-edge.d-flow-under { stroke: var(--d-edge); stroke-width: 1.25; stroke-dasharray: none; animation: none; opacity: .45; }
+.d-edge.flow.d-flow-outline, .stepper .d-edge.d-flow-outline { stroke: var(--flow-outline, var(--d-edge)); stroke-width: 5; stroke-dasharray: 10 4; stroke-dashoffset: 1; animation: d-march-o 1s linear infinite; }
+.d-edge.flow.d-flow-outline.slow { animation-duration: 2s; }
+.d-edge.flow.d-flow-outline.fast { animation-duration: .5s; }
+.d-edge.flow.d-flow-outline.reverse { animation-direction: reverse; }
+@keyframes d-march { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -14; } }
+@keyframes d-march-o { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -13; } }
+
+/* Marker shapes (markers themselves are defined once by kit.js; small, exact, userSpaceOnUse) */
+.d-arrow { fill: var(--d-edge); stroke: var(--d-edge); stroke-width: .75; stroke-linejoin: round; }
+.d-arrow.accent { fill: var(--d-edge); }
+.d-arrow.dot { fill: var(--d-edge); stroke: none; }
+
+/* Group: concrete-tinted plane with a dashed 1px border */
+.d-group { fill: color-mix(in srgb, var(--surface-2) 60%, var(--bg)); stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 4 3; rx: 4px; }
+.d-group.accent { fill: color-mix(in srgb, var(--surface-3) 45%, var(--bg)); stroke: var(--text); }
+.d-group-label { fill: var(--d-text-2); font-family: var(--font-body); font-size: 13px; text-anchor: start; stroke: none; }
+
+/* Highlight: a ring drawn around anything; pulses only in the opacity of an ink outline */
+.d-highlight { fill: none; stroke: var(--text); stroke-width: 1.25; stroke-dasharray: 3 3; rx: 6px; animation: d-pulse 1.8s ease-in-out infinite; pointer-events: none; }
+@keyframes d-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* ---------- Stepper states ----------
+   Authors tag elements with data-step="n". Until kit.js initialises a <figure class="stepper">
+   (no JS / print) everything is fully visible. Once ready:
+   not yet reached -> dim, reached -> visible, current step -> accent marker. */
+.stepper.is-ready [data-step] { opacity: .16; transition: opacity .3s ease; }
+.stepper.is-ready [data-step].is-active { opacity: 1; }
+.stepper.is-ready [data-step].is-active:not(.is-current) { opacity: .75; }
+.stepper.is-ready [data-step].is-current { opacity: 1; }
+
+.stepper [data-step].is-current .d-node,
+.stepper .d-node[data-step].is-current { fill: var(--mark); stroke: var(--on-mark); stroke-width: 1.25; }
+.stepper [data-step].is-current .d-edge:not(.d-flow-under):not(.d-flow-outline):not(.static),
+.stepper .d-edge[data-step].is-current:not(.d-flow-under):not(.d-flow-outline):not(.static) { stroke: var(--mark); stroke-width: 3; stroke-dasharray: 8 6; animation: d-march .9s linear infinite; }
+.stepper [data-step].is-current .d-edge.static,
+.stepper .d-edge.static[data-step].is-current { stroke: var(--d-edge); stroke-width: 1.25; animation: none; }
+.stepper .d-flow-under, .stepper .d-flow-outline { visibility: hidden; }
+.stepper .is-current .d-flow-under, .stepper .is-current .d-flow-outline,
+.stepper .d-flow-under.is-current, .stepper .d-flow-outline.is-current { visibility: visible; }
+.stepper .d-flow-outline { animation: d-march-o .9s linear infinite; }
+
+/* ---------- Drawing utilities (rules, planes, markers, annotation text) ---------- */
+.d-rule { fill: none; stroke: var(--text); stroke-width: 1; }
+.d-rule-fine { fill: none; stroke: var(--border); stroke-width: 1; }
+.d-plane { fill: var(--surface-3); stroke: none; }
+.d-ink { fill: var(--text); stroke: none; }
+.d-marker { fill: var(--mark); stroke: none; }
+.d-on-mark { fill: var(--on-mark); stroke: none; }
+.d-mark-line { fill: none; stroke: var(--mark-line); stroke-width: 3; }
+.d-mark-soft { fill: var(--mark-soft); stroke: var(--mark-soft-line); stroke-width: 1; }
+.d-icon { fill: none; stroke: var(--text); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+.d-note { fill: var(--d-text-2); font-family: var(--font-body); font-size: 13px; dominant-baseline: central; stroke: none; }
+.d-note.end { text-anchor: end; }
+.d-note.mid { text-anchor: middle; }
+.d-title { fill: var(--text); font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); font-size: 24px; dominant-baseline: central; stroke: none; }
+.d-knock { fill: var(--bg); stroke: none; }

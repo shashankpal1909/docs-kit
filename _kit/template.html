@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+  STARTER DOC. Copy to ~/docs/<project>/<group>/<doc>.html, then:
+    1. Edit the <meta name="doc:*"> tags and <title>.
+    2. Check the ../../_kit/ prefix: it is "../../" for docs at <project>/<group>/doc.html.
+       (One folder shallower or deeper? Add or remove a "../".)
+    3. Replace the content inside <article class="doc">. Keep at least one diagram.
+    4. Rebuild the index:  uv run ~/docs/_kit/build_index.py
+  Do not add inline <style>, CDN links or other fonts/libraries. Missing something? Add it to the kit.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doc title</title>
+
+  <!-- Index metadata (read by build_index.py; drives sidebar + search) -->
+  <meta name="doc:project" content="my-project">           <!-- project folder name, kebab-case -->
+  <meta name="doc:group" content="concepts">               <!-- architecture | concepts | decisions | guides | ... reuse existing -->
+  <meta name="doc:title" content="Doc title">              <!-- shown in sidebar and search -->
+  <meta name="doc:summary" content="One sentence: what this doc explains.">
+  <meta name="doc:tags" content="tag-one, tag-two">        <!-- comma separated -->
+  <meta name="doc:order" content="10">                     <!-- optional; lower first within the group -->
+  <!-- <meta name="doc:accent" content="blue"> -->         <!-- optional accent: yellow|orange|red|blue|green|teal|violet|graphite; must stay ABOVE the snippet below. Else the project's project.json, else yellow -->
+
+  <!-- Theme, font, accent, sidebar state: applied before first paint so there is no flash. Keep as is. -->
+  <script>try{var d=document.documentElement,s=localStorage,t=s.getItem('docs-theme'),f=s.getItem('docs-font'),a=s.getItem('docs-accent'),m=document.querySelector('meta[name="doc:accent"]'),r=/^(yellow|orange|red|blue|green|teal|violet|graphite)$/;if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(/^[a-hm]$/.test(f))d.setAttribute('data-font',f);if(!r.test(a))a=m&&m.getAttribute('content');if(r.test(a))d.setAttribute('data-accent',a);if(s.getItem('docs-sidebar')==='collapsed')d.setAttribute('data-sidebar','collapsed')}catch(e){}</script>
+
+  <!-- Order matters: fonts, kit, diagrams, then manifest, then kit.js -->
+  <link rel="stylesheet" href="../../_kit/fonts.css">
+  <link rel="stylesheet" href="../../_kit/kit.css">
+  <link rel="stylesheet" href="../../_kit/diagrams.css">
+  <script src="../../_kit/manifest.js"></script>
+  <script src="../../_kit/kit.js" defer></script>
+</head>
+<body>
+<main class="kit-main">
+<article class="doc">
+
+  <!-- Title block: the empty .doc-meta is filled by kit.js (project, group, updated) from the manifest. -->
+  <header class="doc-header">
+    <h1>Doc title: a sentence-case name for the thing</h1>
+    <dl class="doc-meta"></dl>
+  </header>
+
+  <!-- Every doc opens with a TL;DR (2 to 4 lines or bullets). -->
+  <div class="tldr">
+    <p>The answer in one breath. A reader who stops here should still get the point.</p>
+  </div>
+
+  <!-- h2 states the section's point, not just its topic. -->
+  <h2>The service is the only writer to the database</h2>
+  <p>Start with the diagram, then explain it. h2 and h3 headings feed the on-page TOC and the search index.</p>
+
+  <!-- Static diagram. Put a node's labels right after its rect. viewBox sets the coordinate system; the SVG scales to its box and scrolls
+       inside .figure-body on narrow screens. Arrow markers (#d-arrow) are provided by kit.js. -->
+  <figure>
+    <div class="figure-body">
+      <svg viewBox="0 0 640 140" role="img" aria-label="Client calls a service, which reads a database">
+        <rect class="d-node" x="16" y="38" width="140" height="64" rx="4"/>
+        <text class="d-label" x="86" y="62">Client</text>
+        <text class="d-sublabel" x="86" y="82">browser</text>
+
+        <rect class="d-node accent" x="250" y="38" width="140" height="64" rx="4"/>
+        <text class="d-label" x="320" y="62">Service</text>
+        <text class="d-sublabel" x="320" y="82">REST API</text>
+
+        <rect class="d-node success" x="484" y="38" width="140" height="64" rx="4"/>
+        <text class="d-label" x="554" y="62">Database</text>
+        <text class="d-sublabel" x="554" y="82">Postgres</text>
+
+        <path class="d-edge flow" d="M156 70 H250" marker-end="url(#d-arrow)"/>
+        <path class="d-edge flow" d="M390 70 H484" marker-end="url(#d-arrow)"/>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Request path. Accent-coloured dashes show direction of flow.</figcaption>
+  </figure>
+
+  <h2>One request takes three hops</h2>
+  <p>Use a stepper when order matters. Tag SVG elements with <code>data-step</code>; put the caption text on the first element of each step.</p>
+
+  <figure class="stepper">
+    <div class="figure-body">
+      <svg viewBox="0 0 640 140" role="img" aria-label="Three-step request path">
+        <g data-step="1" data-caption="The client sends a request to the service.">
+          <rect class="d-node" x="16" y="38" width="140" height="64" rx="4"/>
+          <text class="d-label" x="86" y="62">Client</text>
+          <text class="d-sublabel" x="86" y="82">browser</text>
+        </g>
+        <path data-step="1" class="d-edge" d="M156 70 H250" marker-end="url(#d-arrow)"/>
+
+        <g data-step="2" data-caption="The service validates the request and queries the database.">
+          <rect class="d-node" x="250" y="38" width="140" height="64" rx="4"/>
+          <text class="d-label" x="320" y="62">Service</text>
+          <text class="d-sublabel" x="320" y="82">REST API</text>
+        </g>
+        <path data-step="2" class="d-edge" d="M390 70 H484" marker-end="url(#d-arrow)"/>
+
+        <g data-step="3" data-caption="The database returns rows, which flow back as the response.">
+          <rect class="d-node" x="484" y="38" width="140" height="64" rx="4"/>
+          <text class="d-label" x="554" y="62">Database</text>
+          <text class="d-sublabel" x="554" y="82">Postgres</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption>Use <kbd>←</kbd> <kbd>→</kbd> when the figure is focused, or the controls below.</figcaption>
+  </figure>
+
+  <h2>Callouts carry the exceptions</h2>
+  <div class="callout note">
+    <span class="callout-title">Note</span>
+    <p>Callouts come in <code>note</code>, <code>tip</code>, <code>warn</code> and <code>danger</code>. See the component catalog in <code>_kit/README.md</code> or the live tour.</p>
+  </div>
+
+</article>
+</main>
+</body>
+</html>
