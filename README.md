@@ -1,5 +1,7 @@
 # docs-kit
 
+**[Live demo: kit tour](https://shashankpal1909.github.io/docs-kit/_kit/showcase/kit-tour.html)** · [Home page](https://shashankpal1909.github.io/docs-kit/)
+
 A zero-dependency kit for local, offline HTML docs: the visual explainers a coding agent (such as Claude Code) writes for you instead of long chat answers. Open the files straight from `file://`. There's no server, no CDN and no build step beyond one index script.
 
 - A sidebar that groups docs by project, global search (`⌘K`), and an on-page table of contents
