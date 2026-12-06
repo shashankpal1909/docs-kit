@@ -6,5 +6,6 @@
 !/README.md
 !/LICENSE
 !/.gitignore
+!/.nojekyll
 .DS_Store
 __pycache__/
